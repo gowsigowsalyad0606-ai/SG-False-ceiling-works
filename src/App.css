@@ -440,342 +440,8 @@
   }
 }
 
-/* ==========================================
-   SERVICES
-   ========================================== */
-.services__grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 32px;
-}
-
-.services__card {
-  background-color: var(--color-ivory);
-  overflow: hidden;
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
-}
-
-.services__card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
-}
-
-.services__card-image-wrapper {
-  position: relative;
-  overflow: hidden;
-  height: 280px;
-}
-
-.services__card-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-}
-
-.services__card:hover .services__card-image {
-  transform: scale(1.05);
-}
-
-.services__card-image-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.3) 0%, transparent 60%);
-}
-
-.services__card-content {
-  padding: 32px;
-}
-
-.services__card-title {
-  font-family: var(--font-heading);
-  font-size: 22px;
-  font-weight: 600;
-  margin-bottom: 12px;
-  color: var(--color-charcoal);
-}
-
-.services__card-desc {
-  font-size: 15px;
-  line-height: 1.7;
-  color: #777;
-  margin-bottom: 20px;
-}
-
-.services__card-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  color: var(--color-gold);
-  background: none;
-  border: none;
-  cursor: pointer;
-  transition: gap var(--transition-fast), color var(--transition-fast);
-}
-
-.services__card-link:hover {
-  gap: 10px;
-  color: var(--color-gold-hover);
-}
-
-@media (max-width: 768px) {
-  .services__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .services__card-image-wrapper {
-    height: 220px;
-  }
-
-  .services__card-content {
-    padding: 24px;
-  }
-}
-
-/* ==========================================
-   PROJECT GALLERY
-   ========================================== */
-.projects__filters {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 48px;
-  flex-wrap: wrap;
-}
-
-.projects__filter-btn {
-  padding: 10px 24px;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.5px;
-  color: var(--color-medium-gray);
-  background: none;
-  border: 1.5px solid transparent;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.projects__filter-btn:hover {
-  color: var(--color-charcoal);
-}
-
-.projects__filter-btn--active {
-  color: var(--color-charcoal);
-  border-color: var(--color-charcoal);
-}
-
-.projects__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.projects__item {
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
-  aspect-ratio: 4 / 3;
-}
-
-.projects__item--large {
-  grid-column: span 2;
-  grid-row: span 2;
-  aspect-ratio: auto;
-}
-
-.projects__item-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-}
-
-.projects__item:hover .projects__item-image {
-  transform: scale(1.06);
-}
-
-.projects__item-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.7) 0%,
-    rgba(0, 0, 0, 0.1) 50%,
-    transparent 100%
-  );
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  padding: 28px;
-  opacity: 0;
-  transition: opacity var(--transition-normal);
-}
-
-.projects__item:hover .projects__item-overlay {
-  opacity: 1;
-}
-
-.projects__item-category {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--color-gold);
-}
-
-.projects__item-title {
-  font-family: var(--font-heading);
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--color-white);
-  margin-top: 6px;
-}
-
-.projects__item-placeholder {
-  display: inline-block;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
-  margin-top: 8px;
-  padding: 3px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.projects__item-zoom {
-  color: var(--color-white);
-  opacity: 0.7;
-}
-
-@media (max-width: 1024px) {
-  .projects__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .projects__item--large {
-    grid-column: span 2;
-    grid-row: span 1;
-    aspect-ratio: 16 / 9;
-  }
-}
-
-@media (max-width: 640px) {
-  .projects__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .projects__item--large {
-    grid-column: span 1;
-    aspect-ratio: 4 / 3;
-  }
-
-  .projects__item-overlay {
-    opacity: 1;
-    background: linear-gradient(
-      to top,
-      rgba(0, 0, 0, 0.6) 0%,
-      transparent 60%
-    );
-  }
-}
-
-/* Lightbox */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  background-color: rgba(0, 0, 0, 0.92);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: fadeIn 0.3s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.lightbox__close {
-  position: absolute;
-  top: 24px;
-  right: 24px;
-  color: var(--color-white);
-  background: none;
-  border: none;
-  cursor: pointer;
-  opacity: 0.7;
-  transition: opacity var(--transition-fast);
-  z-index: 2001;
-}
-
-.lightbox__close:hover {
-  opacity: 1;
-}
-
-.lightbox__nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--color-white);
-  background: none;
-  border: none;
-  cursor: pointer;
-  opacity: 0.6;
-  transition: opacity var(--transition-fast);
-  padding: 16px;
-  z-index: 2001;
-}
-
-.lightbox__nav:hover {
-  opacity: 1;
-}
-
-.lightbox__nav--prev {
-  left: 16px;
-}
-
-.lightbox__nav--next {
-  right: 16px;
-}
-
-.lightbox__content {
-  max-width: 85vw;
-  max-height: 85vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.lightbox__image {
-  max-width: 100%;
-  max-height: 75vh;
-  object-fit: contain;
-}
-
-.lightbox__caption {
-  text-align: center;
-  margin-top: 20px;
-  color: var(--color-white);
-}
-
-.lightbox__caption h3 {
-  font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: 500;
-  color: var(--color-white);
-}
-
-.lightbox__caption span {
-  font-size: 12px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--color-gold);
-}
+/* Services styles moved to src/components/Services.css */
+/* Project Gallery & Lightbox styles moved to src/components/ProjectGallery.css */
 
 /* ==========================================
    WHY CHOOSE US
@@ -1354,53 +1020,107 @@
   position: fixed;
   bottom: 28px;
   right: 28px;
-  z-index: 900;
-  width: 56px;
-  height: 56px;
+  z-index: 1200;
+  width: 58px;
+  height: 58px;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: #25D366;
-  color: var(--color-white);
+  color: #ffffff;
   border-radius: 50%;
-  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+  box-shadow: 0 6px 22px rgba(37, 211, 102, 0.42);
+  overflow: visible;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.whatsapp-fab:hover {
+.whatsapp-fab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: rgba(37, 211, 102, 0.45);
+  z-index: -1;
+  pointer-events: none;
+  animation: whatsappPulse 2.6s ease-out infinite;
+}
+
+@keyframes whatsappPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.whatsapp-fab__icon,
+.whatsapp-fab svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+  color: #ffffff;
+  fill: #ffffff;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+}
+
+.whatsapp-fab:hover,
+.whatsapp-fab:focus-visible {
   transform: scale(1.08);
-  box-shadow: 0 6px 28px rgba(37, 211, 102, 0.5);
+  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.54);
+  color: #ffffff;
 }
 
 .whatsapp-fab__tooltip {
   position: absolute;
-  right: 68px;
+  right: 72px;
   top: 50%;
-  transform: translateY(-50%);
+  transform: translateY(-50%) translateX(6px);
   background-color: var(--color-charcoal);
   color: var(--color-white);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
-  padding: 6px 14px;
+  line-height: 1.4;
+  padding: 8px 14px;
   white-space: nowrap;
-  border-radius: 4px;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   opacity: 0;
   visibility: hidden;
-  transition: opacity var(--transition-fast), visibility var(--transition-fast);
+  transition: opacity var(--transition-fast), visibility var(--transition-fast),
+    transform var(--transition-fast);
   pointer-events: none;
 }
 
-.whatsapp-fab:hover .whatsapp-fab__tooltip {
+.whatsapp-fab:hover .whatsapp-fab__tooltip,
+.whatsapp-fab:focus-visible .whatsapp-fab__tooltip {
   opacity: 1;
   visibility: visible;
+  transform: translateY(-50%) translateX(0);
 }
 
 @media (max-width: 768px) {
   .whatsapp-fab {
     bottom: 20px;
     right: 20px;
-    width: 50px;
-    height: 50px;
+    width: 54px;
+    height: 54px;
+  }
+
+  .whatsapp-fab__icon,
+  .whatsapp-fab svg {
+    width: 28px;
+    height: 28px;
   }
 
   .whatsapp-fab__tooltip {
