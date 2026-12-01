@@ -17,9 +17,9 @@ export const BUSINESS = {
 
 export const CONTACT = {
   // Replace with actual phone number when available
-  phone: '+91 8098011303',
+  phone: '+91 xxxxxxxxxx',
   // Replace with actual WhatsApp number (with country code, no spaces)
-  whatsapp: '918098011303',
+  whatsapp: '91xxxxxxxxx',
   whatsappMessage:
     'Hi SG False Ceiling Works! I visited your website and would like to enquire about false ceiling work. Could you please share more details?',
   email: '', // Add email when available
